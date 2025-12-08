@@ -8,6 +8,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <style>
+        /* Hidden SVG Definitions */
+        .svg-defs {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
         * {
             margin: 0;
             padding: 0;
@@ -102,6 +109,30 @@
             z-index: 10;
         }
 
+        /* Premium Badge - Bottom Right of Thumbnail */
+        .premium-badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 6px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .premium-badge svg {
+            width: 18px;
+            height: 18px;
+            fill: #E5BC0A;
+        }
+
+        .row-2 .premium-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
         /* Headline - Below Image */
         .headline-overlay {
             background-color: #047C9F;
@@ -165,6 +196,15 @@
     </style>
 </head>
 <body>
+    <!-- Hidden SVG Definitions -->
+    <svg class="svg-defs">
+        <defs>
+            <symbol id="crown-icon" viewBox="0 0 24 24">
+                <path d="M12 2L15 8.5L22 9.5L17 14.5L18 21.5L12 18L6 21.5L7 14.5L2 9.5L9 8.5L12 2Z"/>
+            </symbol>
+        </defs>
+    </svg>
+
     <!-- Header -->
     <header class="header">
         <div class="logo">
@@ -184,6 +224,9 @@
                          alt="Parliament building"
                          class="story-image">
                     <span class="category-badge">INDIA</span>
+                    <span class="premium-badge">
+                        <svg><use href="#crown-icon"/></svg>
+                    </span>
                 </div>
                 <div class="headline-overlay">
                     Parliament passes landmark bill on electoral reforms amid fierce opposition debate
@@ -199,6 +242,9 @@
                          alt="Cricket match"
                          class="story-image">
                     <span class="category-badge">SPORTS</span>
+                    <span class="premium-badge">
+                        <svg><use href="#crown-icon"/></svg>
+                    </span>
                 </div>
                 <div class="headline-overlay">
                     India clinches thriller in final over against Australia
@@ -211,6 +257,9 @@
                          alt="Technology"
                          class="story-image">
                     <span class="category-badge">TECH</span>
+                    <span class="premium-badge">
+                        <svg><use href="#crown-icon"/></svg>
+                    </span>
                 </div>
                 <div class="headline-overlay">
                     Tech giants announce major AI breakthrough in healthcare
@@ -226,6 +275,9 @@
                          alt="Business meeting"
                          class="story-image">
                     <span class="category-badge">BUSINESS</span>
+                    <span class="premium-badge">
+                        <svg><use href="#crown-icon"/></svg>
+                    </span>
                 </div>
                 <div class="headline-overlay">
                     Markets surge as inflation rates show signs of cooling
@@ -241,6 +293,9 @@
                          alt="Environment"
                          class="story-image">
                     <span class="category-badge">ENVIRONMENT</span>
+                    <span class="premium-badge">
+                        <svg><use href="#crown-icon"/></svg>
+                    </span>
                 </div>
                 <div class="headline-overlay">
                     Scientists discover new renewable energy solution in coastal regions
