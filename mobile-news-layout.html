@@ -150,21 +150,24 @@
 
         .row-2 .premium-badge,
         .row-3 .premium-badge,
-        .row-4 .premium-badge {
+        .row-4 .premium-badge,
+        .row-5 .premium-badge {
             width: 28px;
             height: 28px;
         }
 
         .row-2 .premium-badge svg,
         .row-3 .premium-badge svg,
-        .row-4 .premium-badge svg {
+        .row-4 .premium-badge svg,
+        .row-5 .premium-badge svg {
             width: 14px;
             height: 14px;
         }
 
         .row-2 .category-badge,
         .row-3 .category-badge,
-        .row-4 .category-badge {
+        .row-4 .category-badge,
+        .row-5 .category-badge {
             font-size: 10px;
             padding: 3px 8px;
         }
@@ -222,11 +225,12 @@
 
         body.both-top-left .row-2 .category-badge,
         body.both-top-left .row-3 .category-badge,
-        body.both-top-left .row-4 .category-badge {
+        body.both-top-left .row-4 .category-badge,
+        body.both-top-left .row-5 .category-badge {
             padding: 2px 8px 2px 6px; /* Even more compact for smaller cards */
         }
 
-        /* Smaller badges for rows 2, 3, 4 already inherit 28px size */
+        /* Smaller badges for rows 2, 3, 4, 5 already inherit 28px size */
 
         /* Headline - Below Image */
         .headline-overlay {
@@ -244,8 +248,8 @@
             margin-bottom: 12px;
         }
 
-        /* Row 2 - Two Stories Side by Side */
-        .row-2 {
+        /* Row 2 & 5 - Two Stories Side by Side */
+        .row-2, .row-5 {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
@@ -278,13 +282,15 @@
             padding: 12px;
         }
 
-        /* Adjust font size for smaller cards in row 2 */
-        .row-2 .headline-overlay {
+        /* Adjust font size for smaller cards in row 2 & 5 */
+        .row-2 .headline-overlay,
+        .row-5 .headline-overlay {
             font-size: 18px;
             padding: 10px;
         }
 
-        .row-2 .category-badge {
+        .row-2 .category-badge,
+        .row-5 .category-badge {
             font-size: 10px;
             padding: 3px 8px;
         }
@@ -292,7 +298,8 @@
         /* Non-hero stories - muted colors for less attention */
         .row-2 .headline-overlay,
         .row-3 .headline-overlay,
-        .row-4 .headline-overlay {
+        .row-4 .headline-overlay,
+        .row-5 .headline-overlay {
             background-color: #A8D5E2; /* Even lighter, muted teal */
             color: #000000; /* Black text */
         }
@@ -370,6 +377,39 @@
                 </div>
                 <div class="headline-overlay">
                     Tech giants announce major AI breakthrough in healthcare
+                </div>
+            </article>
+        </div>
+
+        <!-- Row 5 - Two Stories Side by Side -->
+        <div class="row-5">
+            <article class="story-card">
+                <div class="story-image-container">
+                    <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=400"
+                         alt="Entertainment"
+                         class="story-image">
+                    <span class="category-badge">ENTERTAINMENT</span>
+                    <span class="premium-badge">
+                        <svg><use href="#crown-icon"/></svg>
+                    </span>
+                </div>
+                <div class="headline-overlay">
+                    Blockbuster film breaks opening weekend records worldwide
+                </div>
+            </article>
+
+            <article class="story-card">
+                <div class="story-image-container">
+                    <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400"
+                         alt="Health"
+                         class="story-image">
+                    <span class="category-badge">HEALTH</span>
+                    <span class="premium-badge">
+                        <svg><use href="#crown-icon"/></svg>
+                    </span>
+                </div>
+                <div class="headline-overlay">
+                    New study reveals benefits of plant-based diet on heart health
                 </div>
             </article>
         </div>
