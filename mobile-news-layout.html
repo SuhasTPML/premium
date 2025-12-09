@@ -278,8 +278,10 @@
         .row-4 .headline-overlay {
             width: 60%;
             display: flex;
-            align-items: center;
+            flex-direction: column;
+            justify-content: center;
             padding: 12px;
+            font-size: 18px;
         }
 
         /* Adjust font size for smaller cards in row 2 & 5 */
@@ -302,6 +304,40 @@
         .row-5 .headline-overlay {
             background-color: #A8D5E2; /* Even lighter, muted teal */
             color: #000000; /* Black text */
+        }
+
+        /* Story Metadata */
+        .story-metadata {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Hero story metadata - white with opacity */
+        .row-1 .story-metadata {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Non-hero story metadata - darker color */
+        .row-2 .story-metadata,
+        .row-3 .story-metadata,
+        .row-4 .story-metadata,
+        .row-5 .story-metadata {
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        /* Smaller font for row 2 and 5 cards */
+        .row-2 .story-metadata,
+        .row-5 .story-metadata {
+            font-size: 10px;
+            margin-top: 6px;
+        }
+
+        .metadata-separator {
+            opacity: 0.5;
         }
 
     </style>
@@ -344,6 +380,11 @@
                 </div>
                 <div class="headline-overlay">
                     Parliament passes landmark bill on electoral reforms amid fierce opposition debate
+                    <div class="story-metadata">
+                        <span class="read-time">6 min read</span>
+                        <span class="metadata-separator">•</span>
+                        <span class="publish-time">2h ago</span>
+                    </div>
                 </div>
             </article>
         </div>
@@ -362,6 +403,11 @@
                 </div>
                 <div class="headline-overlay">
                     India clinches thriller in final over against Australia
+                    <div class="story-metadata">
+                        <span class="read-time">4 min read</span>
+                        <span class="metadata-separator">•</span>
+                        <span class="publish-time">45m ago</span>
+                    </div>
                 </div>
             </article>
 
@@ -377,6 +423,11 @@
                 </div>
                 <div class="headline-overlay">
                     Tech giants announce major AI breakthrough in healthcare
+                    <div class="story-metadata">
+                        <span class="read-time">5 min read</span>
+                        <span class="metadata-separator">•</span>
+                        <span class="publish-time">1h ago</span>
+                    </div>
                 </div>
             </article>
         </div>
@@ -395,6 +446,11 @@
                 </div>
                 <div class="headline-overlay">
                     Blockbuster film breaks opening weekend records worldwide
+                    <div class="story-metadata">
+                        <span class="read-time">3 min read</span>
+                        <span class="metadata-separator">•</span>
+                        <span class="publish-time">Today</span>
+                    </div>
                 </div>
             </article>
 
@@ -410,6 +466,11 @@
                 </div>
                 <div class="headline-overlay">
                     New study reveals benefits of plant-based diet on heart health
+                    <div class="story-metadata">
+                        <span class="read-time">7 min read</span>
+                        <span class="metadata-separator">•</span>
+                        <span class="publish-time">2d ago</span>
+                    </div>
                 </div>
             </article>
         </div>
@@ -428,6 +489,11 @@
                 </div>
                 <div class="headline-overlay">
                     Markets surge as inflation rates show signs of cooling
+                    <div class="story-metadata">
+                        <span class="read-time">5 min read</span>
+                        <span class="metadata-separator">•</span>
+                        <span class="publish-time">3d ago</span>
+                    </div>
                 </div>
             </article>
         </div>
@@ -446,6 +512,11 @@
                 </div>
                 <div class="headline-overlay">
                     Scientists discover new renewable energy solution in coastal regions
+                    <div class="story-metadata">
+                        <span class="read-time">8 min read</span>
+                        <span class="metadata-separator">•</span>
+                        <span class="publish-time">Dec 5</span>
+                    </div>
                 </div>
             </article>
         </div>
