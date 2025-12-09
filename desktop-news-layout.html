@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mallika Yuva Times - Mobile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Hidden SVG Definitions */
+        .svg-defs {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background-color: #ffffff;
+            padding: 16px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-location {
+            font-size: 12px;
+            font-weight: 700;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            text-transform: uppercase;
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+        }
+
+        /* Toggle Button */
+        .toggle-button {
+            background-color: #047C9F;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 12px;
+        }
+
+        .toggle-button:hover {
+            background-color: #036080;
+        }
+
+        /* Main Content */
+        .content {
+            padding: 12px;
+        }
+
+        /* Desktop Layout */
+        @media (min-width: 1024px) {
+            body {
+                max-width: 1400px;
+            }
+
+            .header {
+                padding: 20px 32px;
+            }
+
+            .logo-location {
+                font-size: 14px;
+            }
+
+            .logo-title {
+                font-size: 20px;
+            }
+
+            .content {
+                padding: 24px;
+            }
+
+            /* Hero Section - Row 1 + First 4 stories from Row 2 */
+            .hero-section {
+                display: grid;
+                grid-template-columns: 1.2fr 1fr;
+                gap: 20px;
+                margin-bottom: 20px;
+            }
+
+            .hero-section .row-1 {
+                margin-bottom: 0;
+            }
+
+            .hero-section .row-1 .headline-overlay {
+                font-size: 32px;
+                padding: 20px;
+            }
+
+            /* 2x2 Grid on the right */
+            .hero-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .hero-grid .story-card {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+            }
+
+            .hero-grid .story-card .story-image-container {
+                flex-shrink: 0;
+            }
+
+            .hero-grid .story-card .headline-overlay {
+                font-size: 18px;
+                padding: 12px;
+                background-color: #A8D5E2; /* Muted teal like non-hero stories */
+                color: #000000; /* Black text */
+                flex-grow: 1;
+                display: flex;
+                align-items: center;
+            }
+
+            /* Remaining content in 2-column grid */
+            .content-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+                margin-bottom: 20px;
+            }
+
+            .content-grid .story-card {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+            }
+
+            .content-grid .story-card .story-image-container {
+                flex-shrink: 0;
+            }
+
+            .content-grid .story-card .headline-overlay {
+                font-size: 20px;
+                padding: 14px;
+                flex-grow: 1;
+                display: flex;
+                align-items: center;
+            }
+        }
+
+        /* Story Card */
+        .story-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+
+        .story-image-container {
+            position: relative;
+            width: 100%;
+            padding-top: 66.67%; /* 3:2 aspect ratio (2/3 = 0.6667) */
+            overflow: hidden;
+        }
+
+        .story-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Category Badge - Top Left */
+        .category-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background-color: #ffc314;
+            color: #000;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+            z-index: 10;
+        }
+
+        /* Premium Badge - Bottom Right of Thumbnail */
+        .premium-badge {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background-color: rgba(0, 0, 0, 0.8);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .premium-badge svg {
+            width: 18px;
+            height: 18px;
+            fill: #ffc314;
+        }
+
+        .row-2 .premium-badge,
+        .row-3 .premium-badge,
+        .row-4 .premium-badge,
+        .row-5 .premium-badge {
+            width: 28px;
+            height: 28px;
+        }
+
+        .row-2 .premium-badge svg,
+        .row-3 .premium-badge svg,
+        .row-4 .premium-badge svg,
+        .row-5 .premium-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .row-2 .category-badge,
+        .row-3 .category-badge,
+        .row-4 .category-badge,
+        .row-5 .category-badge {
+            font-size: 10px;
+            padding: 3px 8px;
+        }
+
+        /* Crown position toggle - top-left variant (swap positions) */
+        body.crown-top-left .premium-badge {
+            bottom: auto;
+            right: auto;
+            top: 8px;
+            left: 8px;
+        }
+
+        body.crown-top-left .category-badge {
+            top: auto;
+            left: auto;
+            bottom: 8px;
+            right: 8px;
+        }
+
+        /* Both on top-left variant - crown circle on left, category rectangle on right */
+        body.both-top-left .premium-badge {
+            bottom: auto;
+            right: auto;
+            top: 8px;
+            left: 8px;
+            border-radius: 50%; /* Keep full circle */
+            width: 28px;
+            height: 28px;
+        }
+
+        body.both-top-left .category-badge {
+            padding: 2px 10px 2px 6px; /* Reduced vertical and horizontal padding */
+            border-radius: 0 12px 12px 0; /* Smaller radius for compact look */
+            height: auto;
+            line-height: 1.2;
+            display: inline-flex;
+            align-items: center;
+            left: calc(8px + 28px - 4px); /* Position right after crown with 4px overlap */
+            top: calc(8px + 14px); /* Center at crown's vertical center (8px + half of 28px) */
+            transform: translateY(-50%); /* Center the badge itself */
+        }
+
+        /* Adjust for row 1 larger size */
+        body.both-top-left .row-1 .premium-badge {
+            width: 32px;
+            height: 32px;
+        }
+
+        body.both-top-left .row-1 .category-badge {
+            padding: 3px 12px 3px 6px;
+            border-radius: 0 14px 14px 0;
+            left: calc(8px + 32px - 4px); /* Position after larger crown */
+            top: calc(8px + 16px); /* Center at crown's vertical center (8px + half of 32px) */
+        }
+
+        body.both-top-left .row-2 .category-badge,
+        body.both-top-left .row-3 .category-badge,
+        body.both-top-left .row-4 .category-badge,
+        body.both-top-left .row-5 .category-badge {
+            padding: 2px 8px 2px 6px; /* Even more compact for smaller cards */
+        }
+
+        /* Smaller badges for rows 2, 3, 4, 5 already inherit 28px size */
+
+        /* Headline - Below Image */
+        .headline-overlay {
+            background-color: #047C9F;
+            color: #ffffff;
+            padding: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* Row 1 - Hero Story (Full Width) */
+        .row-1 {
+            margin-bottom: 12px;
+        }
+
+        /* Row 2 & 5 - Two Stories Side by Side */
+        .row-2, .row-5 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        /* Row 3 & 4 - Full Width Stories - Horizontal Layout */
+        .row-3, .row-4 {
+            margin-bottom: 12px;
+        }
+
+        .row-3 .story-card,
+        .row-4 .story-card {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .row-3 .story-image-container,
+        .row-4 .story-image-container {
+            width: 40%;
+            padding-top: 26.67%; /* 3:2 aspect ratio adjusted for 40% width */
+            flex-shrink: 0;
+        }
+
+        .row-3 .headline-overlay,
+        .row-4 .headline-overlay {
+            width: 60%;
+            display: flex;
+            align-items: center;
+            padding: 12px;
+        }
+
+        /* Adjust font size for smaller cards in row 2 & 5 */
+        .row-2 .headline-overlay,
+        .row-5 .headline-overlay {
+            font-size: 18px;
+            padding: 10px;
+        }
+
+        .row-2 .category-badge,
+        .row-5 .category-badge {
+            font-size: 10px;
+            padding: 3px 8px;
+        }
+
+        /* Non-hero stories - muted colors for less attention */
+        .row-2 .headline-overlay,
+        .row-3 .headline-overlay,
+        .row-4 .headline-overlay,
+        .row-5 .headline-overlay {
+            background-color: #A8D5E2; /* Even lighter, muted teal */
+            color: #000000; /* Black text */
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Hidden SVG Definitions -->
+    <svg class="svg-defs">
+        <defs>
+            <symbol id="crown-icon" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M21.8382 11.1263L21.609 13.5616C21.2313 17.5742 21.0425 19.5805 19.8599 20.7902C18.6773 22 16.9048 22 13.3599 22H10.6401C7.09517 22 5.32271 22 4.14009 20.7902C2.95748 19.5805 2.76865 17.5742 2.391 13.5616L2.16181 11.1263C1.9818 9.2137 1.8918 8.25739 2.21899 7.86207C2.39598 7.64823 2.63666 7.5172 2.89399 7.4946C3.36968 7.45282 3.96708 8.1329 5.16187 9.49307C5.77977 10.1965 6.08872 10.5482 6.43337 10.6027C6.62434 10.6328 6.81892 10.6018 6.99526 10.5131C7.31351 10.3529 7.5257 9.91812 7.95007 9.04852L10.1869 4.46486C10.9888 2.82162 11.3898 2 12 2C12.6102 2 13.0112 2.82162 13.8131 4.46485L16.0499 9.04851C16.4743 9.91812 16.6865 10.3529 17.0047 10.5131C17.1811 10.6018 17.3757 10.6328 17.5666 10.6027C17.9113 10.5482 18.2202 10.1965 18.8381 9.49307C20.0329 8.1329 20.6303 7.45282 21.106 7.4946C21.3633 7.5172 21.604 7.64823 21.781 7.86207C22.1082 8.25739 22.0182 9.2137 21.8382 11.1263ZM12.9524 12.699L12.8541 12.5227C12.4741 11.841 12.2841 11.5002 12 11.5002C11.7159 11.5002 11.5259 11.841 11.1459 12.5227L11.0476 12.699C10.9397 12.8927 10.8857 12.9896 10.8015 13.0535C10.7173 13.1174 10.6125 13.1411 10.4028 13.1886L10.2119 13.2318C9.47396 13.3987 9.10501 13.4822 9.01723 13.7645C8.92945 14.0468 9.18097 14.3409 9.68403 14.9291L9.81418 15.0813C9.95713 15.2485 10.0286 15.3321 10.0608 15.4355C10.0929 15.5389 10.0821 15.6504 10.0605 15.8734L10.0408 16.0765C9.96476 16.8613 9.92674 17.2538 10.1565 17.4282C10.3864 17.6027 10.7318 17.4436 11.4227 17.1255L11.6014 17.0432C11.7978 16.9528 11.8959 16.9076 12 16.9076C12.1041 16.9076 12.2022 16.9528 12.3986 17.0432L12.5773 17.1255C13.2682 17.4436 13.6136 17.6027 13.8435 17.4282C14.0733 17.2538 14.0352 16.8613 13.9592 16.0765L13.9395 15.8734C13.9179 15.6504 13.9071 15.5389 13.9392 15.4355C13.9714 15.3321 14.0429 15.2485 14.1858 15.0813L14.316 14.9291C14.819 14.3409 15.0706 14.0468 14.9828 13.7645C14.895 13.4822 14.526 13.3987 13.7881 13.2318L13.5972 13.1886C13.3875 13.1411 13.2827 13.1174 13.1985 13.0535C13.1143 12.9896 13.0603 12.8927 12.9524 12.699Z"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-location">BENGALURU</span>
+            <span class="logo-title">DECCAN HERALD</span>
+        </div>
+        <div style="display: flex; align-items: center;">
+            <button class="toggle-button" onclick="toggleCrownPosition()">Toggle Crown</button>
+            <div class="menu-icon">☰</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+        <!-- Hero Section: Story 1 (left) + 4 stories in 2x2 grid (right) -->
+        <div class="hero-section">
+            <!-- Row 1 - Hero Story -->
+            <div class="row-1">
+                <article class="story-card">
+                    <div class="story-image-container">
+                        <img src="https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9?w=800"
+                             alt="Parliament building"
+                             class="story-image">
+                        <span class="category-badge">INDIA</span>
+                        <span class="premium-badge">
+                            <svg><use href="#crown-icon"/></svg>
+                        </span>
+                    </div>
+                    <div class="headline-overlay">
+                        Parliament passes landmark bill on electoral reforms amid fierce opposition debate
+                    </div>
+                </article>
+            </div>
+
+            <!-- 2x2 Grid of Stories -->
+            <div class="hero-grid">
+                <article class="story-card">
+                    <div class="story-image-container">
+                        <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=400"
+                             alt="Cricket match"
+                             class="story-image">
+                        <span class="category-badge">SPORTS</span>
+                        <span class="premium-badge">
+                            <svg><use href="#crown-icon"/></svg>
+                        </span>
+                    </div>
+                    <div class="headline-overlay">
+                        India clinches thriller in final over against Australia
+                    </div>
+                </article>
+
+                <article class="story-card">
+                    <div class="story-image-container">
+                        <img src="https://images.unsplash.com/photo-1509803874385-db7c23652552?w=400"
+                             alt="Technology"
+                             class="story-image">
+                        <span class="category-badge">TECH</span>
+                        <span class="premium-badge">
+                            <svg><use href="#crown-icon"/></svg>
+                        </span>
+                    </div>
+                    <div class="headline-overlay">
+                        Tech giants announce major AI breakthrough in healthcare
+                    </div>
+                </article>
+
+                <article class="story-card">
+                    <div class="story-image-container">
+                        <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=400"
+                             alt="Entertainment"
+                             class="story-image">
+                        <span class="category-badge">ENTERTAINMENT</span>
+                        <span class="premium-badge">
+                            <svg><use href="#crown-icon"/></svg>
+                        </span>
+                    </div>
+                    <div class="headline-overlay">
+                        Blockbuster film breaks opening weekend records worldwide
+                    </div>
+                </article>
+
+                <article class="story-card">
+                    <div class="story-image-container">
+                        <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400"
+                             alt="Health"
+                             class="story-image">
+                        <span class="category-badge">HEALTH</span>
+                        <span class="premium-badge">
+                            <svg><use href="#crown-icon"/></svg>
+                        </span>
+                    </div>
+                    <div class="headline-overlay">
+                        New study reveals benefits of plant-based diet on heart health
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- Remaining Content in 3-column grid -->
+        <div class="content-grid">
+            <!-- Row 3 - Full Width Story -->
+            <div class="row-3">
+                <article class="story-card">
+                    <div class="story-image-container">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800"
+                             alt="Business meeting"
+                             class="story-image">
+                        <span class="category-badge">BUSINESS</span>
+                        <span class="premium-badge">
+                            <svg><use href="#crown-icon"/></svg>
+                        </span>
+                    </div>
+                    <div class="headline-overlay">
+                        Markets surge as inflation rates show signs of cooling
+                    </div>
+                </article>
+            </div>
+
+            <!-- Row 4 - Full Width Story -->
+            <div class="row-4">
+                <article class="story-card">
+                    <div class="story-image-container">
+                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=800"
+                             alt="Environment"
+                             class="story-image">
+                        <span class="category-badge">ENVIRONMENT</span>
+                        <span class="premium-badge">
+                            <svg><use href="#crown-icon"/></svg>
+                        </span>
+                    </div>
+                    <div class="headline-overlay">
+                        Scientists discover new renewable energy solution in coastal regions
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let currentLayout = 0; // 0: default, 1: swap, 2: both-top-left
+
+        function toggleCrownPosition() {
+            document.body.classList.remove('crown-top-left', 'both-top-left');
+
+            currentLayout = (currentLayout + 1) % 3;
+
+            if (currentLayout === 1) {
+                document.body.classList.add('crown-top-left');
+            } else if (currentLayout === 2) {
+                document.body.classList.add('both-top-left');
+            }
+        }
+    </script>
+</body>
+</html>
