@@ -228,7 +228,7 @@
             background-color: #ffc314;
             color: #000;
             padding: 4px 12px;
-            font-size: 11px;
+            font-size: 16px;
             font-weight: 700;
             text-transform: uppercase;
             border-radius: 4px;
@@ -273,11 +273,19 @@
             height: 14px;
         }
 
+        /* Desktop: Hero story keeps 16px, all non-hero get 12px */
+        @media (min-width: 1024px) {
+            .hero-grid .category-badge,
+            .content-grid .category-badge {
+                font-size: 12px;
+            }
+        }
+
         .row-2 .category-badge,
         .row-3 .category-badge,
         .row-4 .category-badge,
         .row-5 .category-badge {
-            font-size: 10px;
+            font-size: 12px;
             padding: 3px 8px;
         }
 
