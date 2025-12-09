@@ -507,8 +507,8 @@
             }
 
             .hero-section .row-1 .headline-overlay {
-                font-size: 32px;
-                padding: 20px;
+                font-size: 30px;
+                padding: 18px;
                 flex-grow: 0;
                 flex-shrink: 0;
                 display: flex;
@@ -517,12 +517,12 @@
             }
 
             .hero-headline {
-                font-size: 32px;
+                font-size: 30px;
             }
 
             .hero-subheadline {
                 display: block; /* Show on desktop */
-                font-size: 18px;
+                font-size: 16px;
             }
 
             /* 2x2 Grid on the right */
@@ -546,8 +546,8 @@
             }
 
             .hero-grid .story-card .headline-overlay {
-                font-size: 24px;
-                padding: 12px;
+                font-size: 22px;
+                padding: 10px;
                 background-color: #A8D5E2; /* Muted teal like non-hero stories */
                 color: #000000; /* Black text */
                 flex-grow: 1;
@@ -596,8 +596,8 @@
             .content-grid .row-3 .headline-overlay,
             .content-grid .row-4 .headline-overlay {
                 width: 60%;
-                font-size: 24px;
-                padding: 14px;
+                font-size: 22px;
+                padding: 12px;
                 display: flex;
                 flex-direction: column;
                 justify-content: center;
@@ -613,15 +613,27 @@
                 font-size: 16px;
             }
 
-            /* Increase metadata size on desktop */
+            /* Metadata size on desktop */
             .story-metadata {
-                font-size: 14px;
+                font-size: 12px;
+            }
+
+            /* Override smaller metadata for hero-grid on desktop */
+            .hero-grid .story-metadata {
+                font-size: 12px;
             }
 
             .read-icon,
             .time-icon {
-                width: 16px;
-                height: 16px;
+                width: 14px;
+                height: 14px;
+            }
+
+            /* Override smaller icons for hero-grid on desktop */
+            .hero-grid .read-icon,
+            .hero-grid .time-icon {
+                width: 14px;
+                height: 14px;
             }
         }
 
