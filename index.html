@@ -253,6 +253,7 @@
         }
 
         .hero-subheadline {
+            display: none; /* Hide on mobile */
             margin: 16px 0 0 0;
             font-size: 16px;
             font-weight: 400;
@@ -323,12 +324,34 @@
         }
 
         /* Non-hero stories - muted colors for less attention */
+        .hero-grid .headline-overlay,
         .row-2 .headline-overlay,
         .row-3 .headline-overlay,
         .row-4 .headline-overlay,
         .row-5 .headline-overlay {
             background-color: #A8D5E2; /* Even lighter, muted teal */
             color: #000000; /* Black text */
+        }
+
+        /* Hero grid cards styling (smaller cards) */
+        .hero-grid .headline-overlay {
+            font-size: 18px;
+            padding: 10px;
+        }
+
+        .hero-grid .category-badge {
+            font-size: 10px;
+            padding: 3px 8px;
+        }
+
+        .hero-grid .premium-badge {
+            width: 28px;
+            height: 28px;
+        }
+
+        .hero-grid .premium-badge svg {
+            width: 14px;
+            height: 14px;
         }
 
         /* Story Metadata */
@@ -347,6 +370,7 @@
         }
 
         /* Non-hero story metadata - darker color */
+        .hero-grid .story-metadata,
         .row-2 .story-metadata,
         .row-3 .story-metadata,
         .row-4 .story-metadata,
@@ -354,7 +378,8 @@
             color: rgba(0, 0, 0, 0.7);
         }
 
-        /* Smaller font for row 2 and 5 cards */
+        /* Smaller font for row 2 and 5 cards and hero-grid */
+        .hero-grid .story-metadata,
         .row-2 .story-metadata,
         .row-5 .story-metadata {
             font-size: 10px;
@@ -383,6 +408,7 @@
         }
 
         /* Non-hero story read icon - dark */
+        .hero-grid .read-icon,
         .row-2 .read-icon,
         .row-3 .read-icon,
         .row-4 .read-icon,
@@ -390,7 +416,8 @@
             fill: rgba(0, 0, 0, 0.7);
         }
 
-        /* Smaller icon for row 2 and 5 */
+        /* Smaller icon for row 2 and 5 and hero-grid */
+        .hero-grid .read-icon,
         .row-2 .read-icon,
         .row-5 .read-icon {
             width: 12px;
@@ -415,6 +442,7 @@
         }
 
         /* Non-hero story time icon - dark */
+        .hero-grid .time-icon,
         .row-2 .time-icon,
         .row-3 .time-icon,
         .row-4 .time-icon,
@@ -422,7 +450,8 @@
             fill: rgba(0, 0, 0, 0.7);
         }
 
-        /* Smaller icon for row 2 and 5 */
+        /* Smaller icon for row 2 and 5 and hero-grid */
+        .hero-grid .time-icon,
         .row-2 .time-icon,
         .row-5 .time-icon {
             width: 12px;
@@ -492,6 +521,7 @@
             }
 
             .hero-subheadline {
+                display: block; /* Show on desktop */
                 font-size: 18px;
             }
 
@@ -581,6 +611,17 @@
 
             .row-1 .category-badge {
                 font-size: 16px;
+            }
+
+            /* Increase metadata size on desktop */
+            .story-metadata {
+                font-size: 14px;
+            }
+
+            .read-icon,
+            .time-icon {
+                width: 16px;
+                height: 16px;
             }
         }
 
