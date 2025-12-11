@@ -86,6 +86,10 @@
             padding: 12px;
         }
 
+        .news-block {
+            margin-bottom: 24px;
+        }
+
         /* Story Card */
         .story-card {
             background-color: #ffffff;
@@ -94,11 +98,10 @@
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
-
         .story-image-container {
             position: relative;
             width: 100%;
-            padding-top: 66.67%; /* 3:2 aspect ratio (2/3 = 0.6667) */
+            padding-top: 66.67%;
             overflow: hidden;
         }
 
@@ -150,24 +153,21 @@
 
         .row-2 .premium-badge,
         .row-3 .premium-badge,
-        .row-4 .premium-badge,
-        .row-5 .premium-badge {
+        .row-4 .premium-badge {
             width: 28px;
             height: 28px;
         }
 
         .row-2 .premium-badge svg,
         .row-3 .premium-badge svg,
-        .row-4 .premium-badge svg,
-        .row-5 .premium-badge svg {
+        .row-4 .premium-badge svg {
             width: 14px;
             height: 14px;
         }
 
         .row-2 .category-badge,
         .row-3 .category-badge,
-        .row-4 .category-badge,
-        .row-5 .category-badge {
+        .row-4 .category-badge {
             font-size: 10px;
             padding: 3px 8px;
         }
@@ -193,24 +193,23 @@
             right: auto;
             top: 8px;
             left: 8px;
-            border-radius: 50%; /* Keep full circle */
+            border-radius: 50%;
             width: 28px;
             height: 28px;
         }
 
         body.both-top-left .category-badge {
-            padding: 2px 10px 2px 6px; /* Reduced vertical and horizontal padding */
-            border-radius: 0 12px 12px 0; /* Smaller radius for compact look */
+            padding: 2px 10px 2px 6px;
+            border-radius: 0 12px 12px 0;
             height: auto;
             line-height: 1.2;
             display: inline-flex;
             align-items: center;
-            left: calc(8px + 28px - 4px); /* Position right after crown with 4px overlap */
-            top: calc(8px + 14px); /* Center at crown's vertical center (8px + half of 28px) */
-            transform: translateY(-50%); /* Center the badge itself */
+            left: calc(8px + 28px - 4px);
+            top: calc(8px + 14px);
+            transform: translateY(-50%);
         }
 
-        /* Adjust for row 1 larger size */
         body.both-top-left .row-1 .premium-badge {
             width: 32px;
             height: 32px;
@@ -219,18 +218,15 @@
         body.both-top-left .row-1 .category-badge {
             padding: 3px 12px 3px 6px;
             border-radius: 0 14px 14px 0;
-            left: calc(8px + 32px - 4px); /* Position after larger crown */
-            top: calc(8px + 16px); /* Center at crown's vertical center (8px + half of 32px) */
+            left: calc(8px + 32px - 4px);
+            top: calc(8px + 16px);
         }
 
         body.both-top-left .row-2 .category-badge,
         body.both-top-left .row-3 .category-badge,
-        body.both-top-left .row-4 .category-badge,
-        body.both-top-left .row-5 .category-badge {
-            padding: 2px 8px 2px 6px; /* Even more compact for smaller cards */
+        body.both-top-left .row-4 .category-badge {
+            padding: 2px 8px 2px 6px;
         }
-
-        /* Smaller badges for rows 2, 3, 4, 5 already inherit 28px size */
 
         /* Headline - Below Image */
         .headline-overlay {
@@ -253,7 +249,7 @@
         }
 
         .hero-subheadline {
-            display: none; /* Hide on mobile */
+            display: none;
             margin: 16px 0 0 0;
             font-size: 16px;
             font-weight: 400;
@@ -274,12 +270,16 @@
             margin-bottom: 12px;
         }
 
-        /* Row 2 & 5 - Two Stories Side by Side */
-        .row-2, .row-5 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 12px;
+        .hero-grid .story-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-grid .story-card .headline-overlay {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         /* Row 3 & 4 - Full Width Stories - Horizontal Layout */
@@ -296,7 +296,7 @@
         .row-3 .story-image-container,
         .row-4 .story-image-container {
             width: 40%;
-            padding-top: 26.67%; /* 3:2 aspect ratio adjusted for 40% width */
+            padding-top: 26.67%;
             flex-shrink: 0;
         }
 
@@ -310,15 +310,13 @@
             font-size: 18px;
         }
 
-        /* Adjust font size for smaller cards in row 2 & 5 */
-        .row-2 .headline-overlay,
-        .row-5 .headline-overlay {
+        /* Adjust font size for smaller cards in row 2 */
+        .row-2 .headline-overlay {
             font-size: 18px;
             padding: 10px;
         }
 
-        .row-2 .category-badge,
-        .row-5 .category-badge {
+        .row-2 .category-badge {
             font-size: 10px;
             padding: 3px 8px;
         }
@@ -327,10 +325,9 @@
         .hero-grid .headline-overlay,
         .row-2 .headline-overlay,
         .row-3 .headline-overlay,
-        .row-4 .headline-overlay,
-        .row-5 .headline-overlay {
-            background-color: #A8D5E2; /* Even lighter, muted teal */
-            color: #000000; /* Black text */
+        .row-4 .headline-overlay {
+            background-color: #A8D5E2;
+            color: #000000;
         }
 
         /* Hero grid cards styling (smaller cards) */
@@ -373,15 +370,13 @@
         .hero-grid .story-metadata,
         .row-2 .story-metadata,
         .row-3 .story-metadata,
-        .row-4 .story-metadata,
-        .row-5 .story-metadata {
+        .row-4 .story-metadata {
             color: rgba(0, 0, 0, 0.7);
         }
 
-        /* Smaller font for row 2 and 5 cards and hero-grid */
+        /* Smaller font for row 2 cards and hero-grid */
         .hero-grid .story-metadata,
-        .row-2 .story-metadata,
-        .row-5 .story-metadata {
+        .row-2 .story-metadata {
             font-size: 10px;
             margin-top: 6px;
         }
@@ -402,24 +397,20 @@
             display: inline-block;
         }
 
-        /* Hero story read icon - white */
         .row-1 .read-icon {
             fill: rgba(255, 255, 255, 0.85);
         }
 
-        /* Non-hero story read icon - dark */
         .hero-grid .read-icon,
         .row-2 .read-icon,
         .row-3 .read-icon,
-        .row-4 .read-icon,
-        .row-5 .read-icon {
+        .row-4 .read-icon {
             fill: rgba(0, 0, 0, 0.7);
         }
 
-        /* Smaller icon for row 2 and 5 and hero-grid */
+        /* Smaller icon for row 2 and hero-grid */
         .hero-grid .read-icon,
-        .row-2 .read-icon,
-        .row-5 .read-icon {
+        .row-2 .read-icon {
             width: 12px;
             height: 12px;
         }
@@ -436,26 +427,94 @@
             display: inline-block;
         }
 
-        /* Hero story time icon - white */
         .row-1 .time-icon {
             fill: rgba(255, 255, 255, 0.85);
         }
 
-        /* Non-hero story time icon - dark */
         .hero-grid .time-icon,
         .row-2 .time-icon,
         .row-3 .time-icon,
-        .row-4 .time-icon,
-        .row-5 .time-icon {
+        .row-4 .time-icon {
             fill: rgba(0, 0, 0, 0.7);
         }
 
-        /* Smaller icon for row 2 and 5 and hero-grid */
+        /* Smaller icon for row 2 and hero-grid */
         .hero-grid .time-icon,
-        .row-2 .time-icon,
-        .row-5 .time-icon {
+        .row-2 .time-icon {
             width: 12px;
             height: 12px;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 24px 12px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            margin-top: 24px;
+        }
+
+        .pagination-button {
+            background-color: #ffffff;
+            color: #047C9F;
+            border: 1px solid #e0e0e0;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pagination-button:hover:not(:disabled) {
+            background-color: #047C9F;
+            color: #ffffff;
+            border-color: #047C9F;
+        }
+
+        .pagination-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .pagination-pages {
+            display: flex;
+            gap: 4px;
+            margin: 0 8px;
+        }
+
+        .pagination-page {
+            background-color: #ffffff;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            min-width: 40px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .pagination-page:hover {
+            background-color: #f5f5f5;
+            border-color: #047C9F;
+        }
+
+        .pagination-page.active {
+            background-color: #047C9F;
+            color: #ffffff;
+            border-color: #047C9F;
+        }
+
+        .pagination-ellipsis {
+            padding: 8px 4px;
+            color: #666;
+            font-size: 14px;
         }
 
         /* Desktop Layout */
@@ -500,10 +559,10 @@
             }
 
             .hero-section .row-1 .story-image-container {
-                padding-top: 0; /* Remove fixed aspect ratio on desktop */
-                height: 0; /* Start with no height */
-                flex-grow: 1; /* Grow to fill available space */
-                flex-shrink: 1; /* Allow shrinking */
+                padding-top: 0;
+                height: 0;
+                flex-grow: 1;
+                flex-shrink: 1;
             }
 
             .hero-section .row-1 .headline-overlay {
@@ -521,7 +580,7 @@
             }
 
             .hero-subheadline {
-                display: block; /* Show on desktop */
+                display: block;
                 font-size: 16px;
             }
 
@@ -548,8 +607,8 @@
             .hero-grid .story-card .headline-overlay {
                 font-size: 22px;
                 padding: 10px;
-                background-color: #A8D5E2; /* Muted teal like non-hero stories */
-                color: #000000; /* Black text */
+                background-color: #A8D5E2;
+                color: #000000;
                 flex-grow: 1;
                 display: flex;
                 flex-direction: column;
@@ -603,7 +662,6 @@
                 justify-content: center;
             }
 
-            /* Desktop: Hero story keeps 16px, all non-hero get 12px */
             .hero-grid .category-badge,
             .content-grid .category-badge {
                 font-size: 12px;
@@ -613,12 +671,10 @@
                 font-size: 16px;
             }
 
-            /* Metadata size on desktop */
             .story-metadata {
                 font-size: 14px;
             }
 
-            /* Override smaller metadata for hero-grid on desktop */
             .hero-grid .story-metadata {
                 font-size: 14px;
             }
@@ -629,11 +685,25 @@
                 height: 16px;
             }
 
-            /* Override smaller icons for hero-grid on desktop */
             .hero-grid .read-icon,
             .hero-grid .time-icon {
                 width: 16px;
                 height: 16px;
+            }
+
+            .pagination {
+                padding: 32px 24px;
+            }
+
+            .pagination-button {
+                padding: 10px 20px;
+                font-size: 15px;
+            }
+
+            .pagination-page {
+                padding: 10px 14px;
+                font-size: 15px;
+                min-width: 44px;
             }
         }
 
@@ -667,228 +737,673 @@
         </div>
         <div style="display: flex; align-items: center;">
             <button class="toggle-button" onclick="toggleCrownPosition()">Toggle Crown</button>
-            <div class="menu-icon">☰</div>
+            <div class="menu-icon">ƒ~ø</div>
         </div>
     </header>
 
     <!-- Main Content -->
     <main class="content">
-        <!-- Hero Section: Story 1 (left on desktop) + 4 stories in 2x2 grid (right on desktop) -->
-        <div class="hero-section">
-            <!-- Row 1 - Hero Story -->
-            <div class="row-1">
-                <article class="story-card">
-                    <div class="story-image-container">
-                        <img src="https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9?w=800"
-                             alt="Parliament building"
-                             class="story-image">
-                        <span class="category-badge">INDIA</span>
-                        <span class="premium-badge">
-                            <svg><use href="#crown-icon"/></svg>
-                        </span>
-                    </div>
-                    <div class="headline-overlay">
-                        <h2 class="hero-headline">Parliament passes landmark bill on electoral reforms amid fierce opposition debate</h2>
-                        <p class="hero-subheadline">The new legislation introduces sweeping changes to voting procedures across the nation</p>
-                        <div class="story-metadata">
-                            <span class="read-time">
-                                <svg class="read-icon"><use href="#read-icon"/></svg>
-                                6 min read
-                            </span>
-                            <span class="metadata-separator">•</span>
-                            <span class="publish-time">
-                                <svg class="time-icon"><use href="#time-icon"/></svg>
-                                2h ago
+        <section class="news-block">
+            <div class="hero-section">
+                <div class="row-1">
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9?w=800"
+                                 alt="Parliament building"
+                                 class="story-image">
+                            <span class="category-badge">INDIA</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
                             </span>
                         </div>
-                    </div>
-                </article>
+                        <div class="headline-overlay">
+                            <h2 class="hero-headline">Parliament passes landmark bill on electoral reforms amid fierce opposition debate</h2>
+                            <p class="hero-subheadline">The new legislation introduces sweeping changes to voting procedures across the nation</p>
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    6 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    2h ago
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="hero-grid">
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=400"
+                                 alt="Cricket match"
+                                 class="story-image">
+                            <span class="category-badge">SPORTS</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
+                            </span>
+                        </div>
+                        <div class="headline-overlay">
+                            India clinches thriller in final over against Australia
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    4 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    45m ago
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1509803874385-db7c23652552?w=400"
+                                 alt="Technology"
+                                 class="story-image">
+                            <span class="category-badge">TECH</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
+                            </span>
+                        </div>
+                        <div class="headline-overlay">
+                            Tech giants announce major AI breakthrough in healthcare
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    5 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    1h ago
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=400"
+                                 alt="Entertainment"
+                                 class="story-image">
+                            <span class="category-badge">ENTERTAINMENT</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
+                            </span>
+                        </div>
+                        <div class="headline-overlay">
+                            Blockbuster film breaks opening weekend records worldwide
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    3 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    Today
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400"
+                                 alt="Health"
+                                 class="story-image">
+                            <span class="category-badge">HEALTH</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
+                            </span>
+                        </div>
+                        <div class="headline-overlay">
+                            New study reveals benefits of plant-based diet on heart health
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    7 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    2d ago
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
             </div>
 
-            <!-- 2x2 Grid of Stories (from Row 2 and Row 5) -->
-            <div class="hero-grid">
-                <article class="story-card">
-                    <div class="story-image-container">
-                        <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=400"
-                             alt="Cricket match"
-                             class="story-image">
-                        <span class="category-badge">SPORTS</span>
-                        <span class="premium-badge">
-                            <svg><use href="#crown-icon"/></svg>
-                        </span>
-                    </div>
-                    <div class="headline-overlay">
-                        India clinches thriller in final over against Australia
-                        <div class="story-metadata">
-                            <span class="read-time">
-                                <svg class="read-icon"><use href="#read-icon"/></svg>
-                                4 min read
-                            </span>
-                            <span class="metadata-separator">•</span>
-                            <span class="publish-time">
-                                <svg class="time-icon"><use href="#time-icon"/></svg>
-                                45m ago
+            <div class="content-grid">
+                <div class="row-3">
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800"
+                                 alt="Business meeting"
+                                 class="story-image">
+                            <span class="category-badge">BUSINESS</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
                             </span>
                         </div>
-                    </div>
-                </article>
+                        <div class="headline-overlay">
+                            Markets surge as inflation rates show signs of cooling
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    5 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    3d ago
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
 
-                <article class="story-card">
-                    <div class="story-image-container">
-                        <img src="https://images.unsplash.com/photo-1509803874385-db7c23652552?w=400"
-                             alt="Technology"
-                             class="story-image">
-                        <span class="category-badge">TECH</span>
-                        <span class="premium-badge">
-                            <svg><use href="#crown-icon"/></svg>
-                        </span>
-                    </div>
-                    <div class="headline-overlay">
-                        Tech giants announce major AI breakthrough in healthcare
-                        <div class="story-metadata">
-                            <span class="read-time">
-                                <svg class="read-icon"><use href="#read-icon"/></svg>
-                                5 min read
-                            </span>
-                            <span class="metadata-separator">•</span>
-                            <span class="publish-time">
-                                <svg class="time-icon"><use href="#time-icon"/></svg>
-                                1h ago
+                <div class="row-4">
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=800"
+                                 alt="Environment"
+                                 class="story-image">
+                            <span class="category-badge">ENVIRONMENT</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
                             </span>
                         </div>
-                    </div>
-                </article>
-
-                <article class="story-card">
-                    <div class="story-image-container">
-                        <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=400"
-                             alt="Entertainment"
-                             class="story-image">
-                        <span class="category-badge">ENTERTAINMENT</span>
-                        <span class="premium-badge">
-                            <svg><use href="#crown-icon"/></svg>
-                        </span>
-                    </div>
-                    <div class="headline-overlay">
-                        Blockbuster film breaks opening weekend records worldwide
-                        <div class="story-metadata">
-                            <span class="read-time">
-                                <svg class="read-icon"><use href="#read-icon"/></svg>
-                                3 min read
-                            </span>
-                            <span class="metadata-separator">•</span>
-                            <span class="publish-time">
-                                <svg class="time-icon"><use href="#time-icon"/></svg>
-                                Today
-                            </span>
+                        <div class="headline-overlay">
+                            Scientists discover new renewable energy solution in coastal regions
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    8 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    Dec 5
+                                </span>
+                            </div>
                         </div>
-                    </div>
-                </article>
-
-                <article class="story-card">
-                    <div class="story-image-container">
-                        <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400"
-                             alt="Health"
-                             class="story-image">
-                        <span class="category-badge">HEALTH</span>
-                        <span class="premium-badge">
-                            <svg><use href="#crown-icon"/></svg>
-                        </span>
-                    </div>
-                    <div class="headline-overlay">
-                        New study reveals benefits of plant-based diet on heart health
-                        <div class="story-metadata">
-                            <span class="read-time">
-                                <svg class="read-icon"><use href="#read-icon"/></svg>
-                                7 min read
-                            </span>
-                            <span class="metadata-separator">•</span>
-                            <span class="publish-time">
-                                <svg class="time-icon"><use href="#time-icon"/></svg>
-                                2d ago
-                            </span>
-                        </div>
-                    </div>
-                </article>
+                    </article>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Remaining Content in 2-column grid on desktop -->
-        <div class="content-grid">
-            <!-- Row 3 - Full Width Story on mobile, grid item on desktop -->
-            <div class="row-3">
-                <article class="story-card">
-                    <div class="story-image-container">
-                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800"
-                             alt="Business meeting"
-                             class="story-image">
-                        <span class="category-badge">BUSINESS</span>
-                        <span class="premium-badge">
-                            <svg><use href="#crown-icon"/></svg>
-                        </span>
-                    </div>
-                    <div class="headline-overlay">
-                        Markets surge as inflation rates show signs of cooling
-                        <div class="story-metadata">
-                            <span class="read-time">
-                                <svg class="read-icon"><use href="#read-icon"/></svg>
-                                5 min read
-                            </span>
-                            <span class="metadata-separator">•</span>
-                            <span class="publish-time">
-                                <svg class="time-icon"><use href="#time-icon"/></svg>
-                                3d ago
+        <section class="news-block">
+            <div class="hero-section">
+                <div class="row-1">
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1503264116251-35a269479413?w=800"
+                                 alt="City skyline at sunrise"
+                                 class="story-image">
+                            <span class="category-badge">BUSINESS</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
                             </span>
                         </div>
-                    </div>
-                </article>
-            </div>
+                        <div class="headline-overlay">
+                            <h2 class="hero-headline">Tech corridor becomes India's fastest-growing startup hub</h2>
+                            <p class="hero-subheadline">Funding boom draws global investors and talent to the region</p>
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    6 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    3h ago
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
 
-            <!-- Row 4 - Full Width Story on mobile, grid item on desktop -->
-            <div class="row-4">
-                <article class="story-card">
-                    <div class="story-image-container">
-                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=800"
-                             alt="Environment"
-                             class="story-image">
-                        <span class="category-badge">ENVIRONMENT</span>
-                        <span class="premium-badge">
-                            <svg><use href="#crown-icon"/></svg>
-                        </span>
-                    </div>
-                    <div class="headline-overlay">
-                        Scientists discover new renewable energy solution in coastal regions
-                        <div class="story-metadata">
-                            <span class="read-time">
-                                <svg class="read-icon"><use href="#read-icon"/></svg>
-                                8 min read
-                            </span>
-                            <span class="metadata-separator">•</span>
-                            <span class="publish-time">
-                                <svg class="time-icon"><use href="#time-icon"/></svg>
-                                Dec 5
+                <div class="hero-grid">
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=400"
+                                 alt="Runner tying shoes"
+                                 class="story-image">
+                            <span class="category-badge">HEALTH</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
                             </span>
                         </div>
-                    </div>
-                </article>
+                        <div class="headline-overlay">
+                            Doctors see surge in preventative heart screenings
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    4 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    40m ago
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=400"
+                                 alt="Diplomatic meeting"
+                                 class="story-image">
+                            <span class="category-badge">WORLD</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
+                            </span>
+                        </div>
+                        <div class="headline-overlay">
+                            Peace talks resume with cautious optimism
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    7 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    5h ago
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400"
+                                 alt="Farmers market"
+                                 class="story-image">
+                            <span class="category-badge">FOOD</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
+                            </span>
+                        </div>
+                        <div class="headline-overlay">
+                            Local farmers markets turn cashless for convenience
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    3 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    Today
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400"
+                                 alt="Robotic arm in lab"
+                                 class="story-image">
+                            <span class="category-badge">TECH</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
+                            </span>
+                        </div>
+                        <div class="headline-overlay">
+                            Robotics labs unveil soft gripper for delicate harvests
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    5 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    1d ago
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
             </div>
+
+            <div class="content-grid">
+                <div class="row-3">
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=800"
+                                 alt="Newspaper opinion page"
+                                 class="story-image">
+                            <span class="category-badge">OPINION</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
+                            </span>
+                        </div>
+                        <div class="headline-overlay">
+                            Why cities must rethink public transit funding
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    6 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    2d ago
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="row-4">
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?w=800"
+                                 alt="Athletics stadium lights"
+                                 class="story-image">
+                            <span class="category-badge">SPORTS</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
+                            </span>
+                        </div>
+                        <div class="headline-overlay">
+                            Rising stars headline national athletics championship
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    4 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    Dec 4
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="news-block">
+            <div class="hero-section">
+                <div class="row-1">
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"
+                                 alt="Climate summit hall"
+                                 class="story-image">
+                            <span class="category-badge">WORLD</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
+                            </span>
+                        </div>
+                        <div class="headline-overlay">
+                            <h2 class="hero-headline">Global climate summit strikes historic pact to cut emissions faster</h2>
+                            <p class="hero-subheadline">Leaders agree on accelerated timelines and new fund for vulnerable nations</p>
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    7 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    1h ago
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="hero-grid">
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?w=400"
+                                 alt="Stock market charts"
+                                 class="story-image">
+                            <span class="category-badge">ECONOMY</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
+                            </span>
+                        </div>
+                        <div class="headline-overlay">
+                            Central bank signals rate pause after inflation cools
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    4 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    30m ago
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=400"
+                                 alt="Students studying"
+                                 class="story-image">
+                            <span class="category-badge">EDUCATION</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
+                            </span>
+                        </div>
+                        <div class="headline-overlay">
+                            Universities adopt AI tutors to support remote learners
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    5 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    2h ago
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400"
+                                 alt="Night train"
+                                 class="story-image">
+                            <span class="category-badge">TRAVEL</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
+                            </span>
+                        </div>
+                        <div class="headline-overlay">
+                            Night trains make a comeback across Europe
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    3 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    Today
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1493612276216-ee3925520721?w=400"
+                                 alt="Laboratory research"
+                                 class="story-image">
+                            <span class="category-badge">SCIENCE</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
+                            </span>
+                        </div>
+                        <div class="headline-overlay">
+                            Gene therapy trial shows promising early results
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    6 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    6h ago
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="row-3">
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1465056836041-7f43ac27dcb5?w=800"
+                                 alt="Handloom weaving"
+                                 class="story-image">
+                            <span class="category-badge">CULTURE</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
+                            </span>
+                        </div>
+                        <div class="headline-overlay">
+                            Revival of handloom crafts drives new rural jobs
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    6 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    1d ago
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="row-4">
+                    <article class="story-card">
+                        <div class="story-image-container">
+                            <img src="https://images.unsplash.com/photo-1471479917193-f00955256257?w=800"
+                                 alt="Electric vehicles on street"
+                                 class="story-image">
+                            <span class="category-badge">AUTOMOTIVE</span>
+                            <span class="premium-badge">
+                                <svg><use href="#crown-icon"/></svg>
+                            </span>
+                        </div>
+                        <div class="headline-overlay">
+                            Electric SUVs outpace sedans in latest sales data
+                            <div class="story-metadata">
+                                <span class="read-time">
+                                    <svg class="read-icon"><use href="#read-icon"/></svg>
+                                    5 min read
+                                </span>
+                                <span class="metadata-separator">&bull;</span>
+                                <span class="publish-time">
+                                    <svg class="time-icon"><use href="#time-icon"/></svg>
+                                    Dec 6
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button class="pagination-button" id="prevBtn" disabled>← Previous</button>
+            <div class="pagination-pages">
+                <button class="pagination-page active" data-page="1">1</button>
+                <button class="pagination-page" data-page="2">2</button>
+                <button class="pagination-page" data-page="3">3</button>
+                <span class="pagination-ellipsis">...</span>
+                <button class="pagination-page" data-page="10">10</button>
+            </div>
+            <button class="pagination-button" id="nextBtn">Next →</button>
         </div>
     </main>
 
     <script>
-        let currentLayout = 0; // 0: default, 1: swap, 2: both-top-left
+        let currentLayout = 0;
 
         function toggleCrownPosition() {
             document.body.classList.remove('crown-top-left', 'both-top-left');
-
             currentLayout = (currentLayout + 1) % 3;
-
             if (currentLayout === 1) {
                 document.body.classList.add('crown-top-left');
             } else if (currentLayout === 2) {
                 document.body.classList.add('both-top-left');
             }
         }
+
+        // Pagination functionality
+        let currentPage = 1;
+        const totalPages = 10;
+
+        function updatePagination() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const pageButtons = document.querySelectorAll('.pagination-page');
+
+            // Update button states
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages;
+
+            // Update active page
+            pageButtons.forEach(btn => {
+                const page = parseInt(btn.dataset.page);
+                btn.classList.toggle('active', page === currentPage);
+            });
+
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                updatePagination();
+            }
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                updatePagination();
+            }
+        });
+
+        document.querySelectorAll('.pagination-page').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentPage = parseInt(btn.dataset.page);
+                updatePagination();
+            });
+        });
     </script>
 </body>
 </html>
