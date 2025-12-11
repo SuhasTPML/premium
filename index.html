@@ -532,7 +532,7 @@
             font-size: 14px;
         }
 
-        /* Ad Slots */
+        /* Ad Slots - Hidden by default */
         .ad-slot {
             background-color: #f5f5f5;
             border: 1px solid #e0e0e0;
@@ -540,11 +540,15 @@
             width: 300px;
             height: 250px;
             margin: 24px auto;
-            display: flex;
+            display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             position: relative;
+        }
+
+        body.show-ads .ad-slot {
+            display: flex;
         }
 
         .ad-label {
@@ -767,9 +771,9 @@
                 display: none;
             }
 
-            /* Desktop Billboard Ads */
+            /* Desktop Billboard Ads - Hidden by default */
             .billboard-ad {
-                display: flex;
+                display: none;
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
@@ -780,6 +784,10 @@
                 height: 250px;
                 margin: 32px auto;
                 position: relative;
+            }
+
+            body.show-ads .billboard-ad {
+                display: flex;
             }
 
             .billboard-ad .ad-label {
@@ -827,8 +835,9 @@
             <span class="logo-location">BENGALURU</span>
             <span class="logo-title">DECCAN HERALD</span>
         </div>
-        <div style="display: flex; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 12px;">
             <button class="toggle-button" onclick="toggleCrownPosition()">Toggle Crown</button>
+            <button class="toggle-button" onclick="toggleAds()">Toggle Ads</button>
             <div class="menu-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -1525,6 +1534,10 @@
             } else if (currentLayout === 2) {
                 document.body.classList.add('both-top-left');
             }
+        }
+
+        function toggleAds() {
+            document.body.classList.toggle('show-ads');
         }
 
         // Pagination functionality
