@@ -461,12 +461,20 @@
             background-color: #ffffff;
             color: #047C9F;
             border: 1px solid #e0e0e0;
-            padding: 8px 16px;
+            padding: 10px;
             border-radius: 4px;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pagination-button svg {
+            width: 20px;
+            height: 20px;
         }
 
         .pagination-button:hover:not(:disabled) {
@@ -696,8 +704,12 @@
             }
 
             .pagination-button {
-                padding: 10px 20px;
-                font-size: 15px;
+                padding: 12px;
+            }
+
+            .pagination-button svg {
+                width: 24px;
+                height: 24px;
             }
 
             .pagination-page {
@@ -1336,7 +1348,11 @@
 
         <!-- Pagination -->
         <div class="pagination">
-            <button class="pagination-button" id="prevBtn" disabled>← Previous</button>
+            <button class="pagination-button" id="prevBtn" disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
             <div class="pagination-pages">
                 <button class="pagination-page active" data-page="1">1</button>
                 <button class="pagination-page" data-page="2">2</button>
@@ -1344,7 +1360,11 @@
                 <span class="pagination-ellipsis">...</span>
                 <button class="pagination-page" data-page="10">10</button>
             </div>
-            <button class="pagination-button" id="nextBtn">Next →</button>
+            <button class="pagination-button" id="nextBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
         </div>
     </main>
 
