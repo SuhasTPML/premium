@@ -331,10 +331,10 @@
             margin-bottom: 12px;
         }
 
-        /* Hero Grid - 2x2 grid on mobile */
+        /* Hero Grid - vertical stack on mobile */
         .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+            display: flex;
+            flex-direction: column;
             gap: 12px;
             margin-bottom: 12px;
         }
@@ -342,11 +342,11 @@
         .hero-grid .story-card {
             display: flex;
             flex-direction: row;
-            align-items: flex-start;
+            align-items: stretch;
         }
 
         .hero-grid .story-card .story-image-container {
-            width: 50%;
+            width: 45%;
             position: relative;
             flex-shrink: 0;
             padding-top: 0;
@@ -367,7 +367,7 @@
         }
 
         .hero-grid .story-card .headline-overlay {
-            width: 50%;
+            width: 55%;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -425,23 +425,22 @@
 
         /* Hero grid cards styling (smaller cards) */
         .hero-grid .headline-overlay {
-            font-size: 18px;
-            padding: 10px;
+            font-size: 16px;
         }
 
         .hero-grid .category-badge {
-            font-size: 10px;
-            padding: 3px 8px;
+            font-size: 9px;
+            padding: 3px 7px;
         }
 
         .hero-grid .premium-badge {
-            width: 28px;
-            height: 28px;
+            width: 24px;
+            height: 24px;
         }
 
         .hero-grid .premium-badge svg {
-            width: 14px;
-            height: 14px;
+            width: 12px;
+            height: 12px;
         }
 
         /* Story Metadata */
@@ -468,10 +467,14 @@
         }
 
         /* Smaller font for row 2 cards and hero-grid */
-        .hero-grid .story-metadata,
+        .hero-grid .story-metadata {
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
         .row-2 .story-metadata {
-            font-size: 10px;
-            margin-top: 6px;
+            font-size: 6px;
+            margin-top: 2px;
         }
 
         .metadata-separator {
@@ -502,7 +505,11 @@
         }
 
         /* Smaller icon for row 2 and hero-grid */
-        .hero-grid .read-icon,
+        .hero-grid .read-icon {
+            width: 13px;
+            height: 13px;
+        }
+
         .row-2 .read-icon {
             width: 12px;
             height: 12px;
@@ -532,7 +539,11 @@
         }
 
         /* Smaller icon for row 2 and hero-grid */
-        .hero-grid .time-icon,
+        .hero-grid .time-icon {
+            width: 13px;
+            height: 13px;
+        }
+
         .row-2 .time-icon {
             width: 12px;
             height: 12px;
@@ -822,7 +833,7 @@
             }
 
             .hero-grid .story-card .story-image-container {
-                width: 50%;
+                width: 45%;
                 position: relative;
                 flex-shrink: 0;
                 padding-top: 0;
@@ -843,9 +854,9 @@
             }
 
             .hero-grid .story-card .headline-overlay {
-                width: 50%;
-                font-size: 18px;
-                padding: 14px;
+                width: 55%;
+                font-size: 14px;
+                padding: 8px;
                 background-color: #A8D5E2;
                 color: #000000;
                 display: flex;
@@ -900,7 +911,11 @@
                 justify-content: center;
             }
 
-            .hero-grid .category-badge,
+            .hero-grid .category-badge {
+                font-size: 9px;
+                padding: 2px 6px;
+            }
+
             .content-grid .category-badge {
                 font-size: 11px;
                 padding: 3px 8px;
@@ -942,13 +957,13 @@
             }
 
             .hero-grid .premium-badge {
-                width: 28px;
-                height: 28px;
+                width: 24px;
+                height: 24px;
             }
 
             .hero-grid .premium-badge svg {
-                width: 14px;
-                height: 14px;
+                width: 12px;
+                height: 12px;
             }
 
             .hero-grid .read-icon,
@@ -1129,12 +1144,10 @@
                             India clinches thriller in final over against Australia
                             <div class="story-metadata">
                                 <span class="read-time">
-                                    <svg class="read-icon"><use href="#read-icon"/></svg>
                                     4 min read
                                 </span>
                                 <span class="metadata-separator">&bull;</span>
                                 <span class="publish-time">
-                                    <svg class="time-icon"><use href="#time-icon"/></svg>
                                     45m ago
                                 </span>
                             </div>
@@ -1155,12 +1168,10 @@
                             Tech giants announce major AI breakthrough in healthcare
                             <div class="story-metadata">
                                 <span class="read-time">
-                                    <svg class="read-icon"><use href="#read-icon"/></svg>
                                     5 min read
                                 </span>
                                 <span class="metadata-separator">&bull;</span>
                                 <span class="publish-time">
-                                    <svg class="time-icon"><use href="#time-icon"/></svg>
                                     1h ago
                                 </span>
                             </div>
@@ -1181,12 +1192,10 @@
                             Blockbuster film breaks opening weekend records worldwide
                             <div class="story-metadata">
                                 <span class="read-time">
-                                    <svg class="read-icon"><use href="#read-icon"/></svg>
                                     3 min read
                                 </span>
                                 <span class="metadata-separator">&bull;</span>
                                 <span class="publish-time">
-                                    <svg class="time-icon"><use href="#time-icon"/></svg>
                                     Today
                                 </span>
                             </div>
@@ -1207,12 +1216,10 @@
                             New study reveals benefits of plant-based diet on heart health
                             <div class="story-metadata">
                                 <span class="read-time">
-                                    <svg class="read-icon"><use href="#read-icon"/></svg>
                                     7 min read
                                 </span>
                                 <span class="metadata-separator">&bull;</span>
                                 <span class="publish-time">
-                                    <svg class="time-icon"><use href="#time-icon"/></svg>
                                     2d ago
                                 </span>
                             </div>
